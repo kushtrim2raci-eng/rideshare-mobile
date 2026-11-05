@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-05",
+  "scope": "Prova lokale nga AI në Edge; vendndodhja simulohet; jo raport i botit GitHub dhe jo provë nga studenti/kolegu.",
+  "results": [
+    "1. Hapja nuk kërkon vendndodhje; faqja e provës nuk thërret API ose shërbime të jashtme.",
+    "2. Konfirmimi ruan Biblioteka dhe pastron hapësirat anësore.",
+    "3. Shkrimi i Parkingu pa konfirmim ruan Biblioteka.",
+    "4. Vetëm hapësirat shfaqin gabim dhe ruajnë zgjedhjen e mëparshme.",
+    "5. Suksesi i simuluar shfaq 37 m dhe përfundon pritjen.",
+    "6. Refuzimi i simuluar përfundon pritjen dhe lejon konfirmimin manual.",
+    "7. Timeout-i i simuluar përfundon pritjen dhe lejon konfirmimin manual.",
+    "8. Mungesa e mbështetjes lejon konfirmimin manual.",
+    "Shtesë: kodi 2, riprovimi pas gabimit dhe humbja e gjendjes pas rifreskimit.",
+    "Shtesë: pamja në 320/390/1280 px pa lëvizje horizontale dhe pa gabime JavaScript.",
+    "Shtesë: komponenti punon edhe te detajet reale /udhetimi/2."
+  ]
+}

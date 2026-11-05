@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Vendtakimi from "@/components/Vendtakimi";
 import { notFound } from "next/navigation";
 import { gjejUdhetimin } from "@/lib/udhetimet";
 
@@ -29,6 +30,7 @@ export default async function Detajet({
       <p>Ora: {udhetim.ora}</p>
       <p>Vendtakimi: {udhetim.vendtakimi}</p>
       <p>Vende të lira: {udhetim.vende}</p>
+      <Vendtakimi key={id} udhetimiId={id} />
       <p>Ky është simulim: kërkesa nuk ruhet, vendi nuk rezervohet dhe shoferi nuk njoftohet.</p>
       {udhetim.vende > 0 ? (
         <Link className="action" href={`/udhetimi/${id}/kerkesa`}>

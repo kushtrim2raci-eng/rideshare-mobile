@@ -1,0 +1,17 @@
+.card { margin-top: 24px; padding: 22px; border: 1px solid #8090aa; border-radius: 16px; background: #142033; }
+.card h2 { margin-top: 0; }
+.card p { line-height: 1.6; overflow-wrap: anywhere; }
+.card label { display: block; margin-top: 20px; margin-bottom: 8px; font-weight: 600; }
+.card input { width: 100%; min-height: 48px; padding: 12px; border: 1px solid #8090aa; border-radius: 8px; background: #0b1220; color: #edf2fc; font: inherit; }
+.card input::placeholder { color: #b3bed0; }
+.card button { min-height: 48px; padding: 12px 16px; border: 1px solid transparent; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; white-space: normal; }
+.card button:focus-visible, .card input:focus-visible { outline: 3px solid #ffce80; outline-offset: 3px; }
+.locate { background: #253c56; border-color: #89ddff !important; color: #c8eeff; width: 100%; }
+.locate:disabled { cursor: wait; opacity: .65; }
+.confirm { background: #3548d4; color: white; width: 100%; }
+.error { color: #ffb5ae; margin: 8px 0; }
+.result { margin-top: 24px; padding: 16px; background: #0b1220; border-left: 4px solid #81e6c3; border-radius: 8px; }
+.result span { color: #b3bed0; font-size: .9rem; }
+.result p { margin-bottom: 0; font-size: 1.15rem; font-weight: 700; }
+.note { color: #b3bed0; font-size: .9rem; }
+@media (max-width: 400px) { .card { padding: 16px; } }

@@ -56,3 +56,11 @@ Te formulari i profesorit zgjidh Java 3 dhe vendos https://github.com/kushtrim2r
 ## Java 4: Neon dhe PostgreSQL
 
 Kodi i Javës 4 zëvendëson vargun me lexim SQL. Krijo databazën Neon Free, ekzekuto aplikacioni/schema.sql në SQL Editor dhe vendos DATABASE_URL në aplikacioni/.env.local. Pastaj nis npm run dev brenda aplikacioni/. Tri provat dhe statusi i tyre janë te java-04.md. Përfundo provat para Commit dhe Push në repository-n ekzistues. Për dorëzim zgjidh Java 4 në formularin e profesorit dhe përdor linkun kryesor të repository-t.
+
+## Java 8: vendtakimi dhe vendndodhja
+
+Te detajet e udhëtimit përdoret komponenti `Vendtakimi`: shkrim manual, konfirmim i veçantë dhe vendndodhje vetëm pas klikimit. Refuzimi, timeout-i dhe mungesa e mbështetjes lejojnë vazhdimin manual. Zgjedhja është lokale dhe humbet pas rifreskimit; nuk dërgohet te shoferi.
+
+Faqja e provës: `/java-08-test`, me të dhëna fiktive dhe të njëjtin komponent si detajet. Nuk kërkon login ose Neon. Konfigurimi i testit është `mobile-week08.json` pranë këtij README. Raporti: `java-08.md`; dëshmitë lokale: `deshmi/java-08/`.
+
+Kontrollet lokale të AI kaluan: tetë sjelljet e kërkuara, kontrolle shtesë të gabimeve dhe rifreskimit, integrimi te detajet, ESLint, TypeScript dhe production build. Provat e vendndodhjes ishin të simuluara. Prova personale/me kolegun dhe raportet e botit GitHub dokumentohen veçmas.
