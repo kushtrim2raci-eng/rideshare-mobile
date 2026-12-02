@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import type { Udhetim } from "@/lib/udhetimet";
 
-export function KartaUdhetimi({ udhetim }: { udhetim: Udhetim }) {
+export function KartaUdhetimi({ udhetim, children }: { udhetim: Udhetim; children?: ReactNode }) {
   return (
     <article className="trip-card">
       <h2>{udhetim.nisja} – {udhetim.destinacioni}</h2>
@@ -9,6 +10,7 @@ export function KartaUdhetimi({ udhetim }: { udhetim: Udhetim }) {
       <Link className="action" href={`/udhetimi/${udhetim.id}`}>
         Shiko detajet
       </Link>
+      {children}
     </article>
   );
 }
