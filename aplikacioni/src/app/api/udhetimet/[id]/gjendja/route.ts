@@ -52,19 +52,20 @@ export async function POST(request: Request, { params }: Konteksti) {
   }
 
   const data = await request.json().catch(() => null);
-  if (data?.veprimi !== "kerko" &&
-      !(data?.veprimi === "prano" && Number.isInteger(data.kerkesaId) &&
-        data.kerkesaId > 0 && data.kerkesaId <= 2147483647)) {
+  if (data?.veprimi !== "kerko" && data?.veprimi !== "prano") {
     return pergjigju({ gabim: "Veprimi nuk është i vlefshëm." }, 400);
+  }
+  if (data.veprimi === "prano" &&
+      (!Number.isInteger(data.kerkesaId) || data.kerkesaId < 1 || data.kerkesaId > 2147483647)) {
+    return pergjigju({ gabim: "ID-ja e kërkesës duhet të jetë numër i plotë pozitiv dhe brenda kufirit të lejuar." }, 400);
   }
 
   try {
-    const profili = await profiliIm();
-    if (!profili) return pergjigju({ gabim: "Hyr për të vazhduar." }, 401);
-
     const { id } = await params;
-    const sql = getSql();
     if (data.veprimi === "kerko") {
+      const profili = await profiliIm();
+      if (!profili) return pergjigju({ gabim: "Hyr për të vazhduar." }, 401);
+      const sql = getSql();
       const [rezultati] = await sql`
         WITH kerkesa_e_re AS (
           INSERT INTO kerkesat (udhetimi_id, udhetari_id)
@@ -85,14 +86,21 @@ export async function POST(request: Request, { params }: Konteksti) {
       return pergjigju({ gabim: "Ky udhëtim nuk pranon kërkesa të reja." }, 409);
     }
 
-    const [rezultati] = await sql`
-      SELECT prano_kerkesen(${id}::text, ${data.kerkesaId}::integer, ${profili.id}::text) AS statusi
+    const sesioni = await getServerSession(authOptions);
+    const perdoruesi = sesioni?.user?.id;
+    if (!perdoruesi || !/^\d+$/.test(perdoruesi)) {
+      return pergjigju({ gabim: "Hyr për të vazhduar." }, 401);
+    }
+
+    const [rezultati] = await getSql()`
+      SELECT prano_kerkesen(${id}::text, ${data.kerkesaId}::integer, ${perdoruesi}::text) AS statusi
     `;
-    switch (rezultati.statusi) {
+    switch (rezultati?.statusi) {
       case "pranuar": return pergjigju({ ok: true });
       case "plot": return pergjigju({ gabim: "Nuk ka vende të lira." }, 409);
       case "mungon": return pergjigju({ gabim: "Kërkesa nuk u gjet." }, 404);
-      default: return pergjigju({ gabim: "Vetëm shoferi pronar mund ta pranojë kërkesën." }, 403);
+      case "ndaluar": return pergjigju({ gabim: "Vetëm shoferi pronar mund ta pranojë kërkesën." }, 403);
+      default: throw new Error("Databaza nuk ktheu rezultat të njohur për pranimin.");
     }
   } catch {
     return pergjigju({ gabim: "Serveri nuk e konfirmoi veprimin. Provo përsëri." }, 503);
