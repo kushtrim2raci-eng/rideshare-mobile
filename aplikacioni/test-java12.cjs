@@ -1,9 +1,11 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- This CommonJS test runs directly in Node. */
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 const ts = require("typescript");
+/* eslint-enable @typescript-eslint/no-require-imports */
 
 const route = readFileSync(join(__dirname, "src/app/api/udhetimet/[id]/gjendja/route.ts"), "utf8");
 const { outputText } = ts.transpileModule(route, {
