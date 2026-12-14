@@ -9,6 +9,11 @@ main { max-width: 720px; margin: auto; padding: 24px; }
   margin-top: 12px; padding: 8px 14px; border-radius: 8px;
   background: #3548d4; color: white; }
 .action:disabled { background: #39455b; color: #e4eaf4; cursor: default; }
+.trip-filter { display: grid; gap: 8px; margin-block: 24px; }
+.trip-filter input { min-height: 44px; width: 100%; padding: 8px; font: inherit; }
+.trip-filter .action { justify-content: center; margin-top: 0; font: inherit; }
+.preference-action { width: 100%; justify-content: center; font: inherit; }
+.preference-status { min-height: 3lh; }
 
 .njoftimet {
   max-width: 72rem;

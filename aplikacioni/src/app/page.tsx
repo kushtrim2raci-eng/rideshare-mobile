@@ -8,11 +8,23 @@ import { lexoUdhetimet, type Udhetim } from "@/lib/udhetimet";
 // Lexo bazën përsëri në çdo kërkesë për këtë faqe.
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home({ searchParams }: {
+  searchParams: Promise<{ nisja?: string | string[] }>;
+}) {
+  const { nisja: filtri } = await searchParams;
+  const nisja = typeof filtri === "string" ? filtri.trim().slice(0, 80) : "";
+  // Leximet janë të pavarura. Preferimet mbeten të lidhura me sesionin.
+  const [lista, personale] = await Promise.allSettled([
+    lexoUdhetimet(nisja),
+    (async () => {
+      const profili = await profiliIm();
+      return profili ? lexoPreferimet(profili.id) : null;
+    })(),
+  ]);
   let udhetimet: Udhetim[];
-  try {
-    udhetimet = await lexoUdhetimet();
-  } catch {
+  if (lista.status === "fulfilled") {
+    udhetimet = lista.value;
+  } else {
     return (
       <main>
         <h1>RideShare</h1>
@@ -24,23 +36,24 @@ export default async function Home() {
     );
   }
 
-  let preferimet: string[] | null = null;
-  let gabimPreferimet = false;
-  try {
-    const profili = await profiliIm();
-    if (profili) preferimet = await lexoPreferimet(profili.id);
-  } catch {
-    gabimPreferimet = true;
-  }
+  const preferimet = personale.status === "fulfilled" ? personale.value : null;
+  const gabimPreferimet = personale.status === "rejected";
 
   return (
     <main>
       <h1>RideShare · Udhëtimet për AAB</h1>
       <p><Link href="/panel">Hyr / Paneli im</Link></p>
       <p>Burimi: Neon · të dhëna fiktive për ushtrime</p>
+      <form action="/" className="trip-filter">
+        <label htmlFor="nisja">Qyteti i nisjes</label>
+        <input id="nisja" name="nisja" defaultValue={nisja} maxLength={80}
+          placeholder="p.sh. Gjilan" />
+        <button className="action" type="submit">Filtro</button>
+        <Link href="/">Pastro filtrin</Link>
+      </form>
       {gabimPreferimet && <p role="alert">Preferimet nuk u lexuan. Rifresko faqen.</p>}
       {udhetimet.length === 0 ? (
-        <p>Nuk ka udhëtime për momentin.</p>
+        <p>Nuk ka udhëtime{nisja ? ` nga ${nisja}` : " për momentin"}.</p>
       ) : preferimet ? (
         <ListaPreferimeve udhetimet={udhetimet} preferimet={preferimet} />
       ) : (

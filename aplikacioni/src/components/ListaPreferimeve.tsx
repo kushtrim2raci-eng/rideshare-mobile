@@ -46,14 +46,16 @@ export function ListaPreferimeve({ udhetimet, preferimet }: {
           return (
             <KartaUdhetimi key={udhetim.id} udhetim={udhetim}>
               <p>
-                <button className="action" type="button" disabled={ruajtur || pritje}
+                <button className="action preference-action" type="button" disabled={ruajtur || pritje}
                   onClick={() => { void ruaj(udhetim.id); }}>
                   {ruajtur ? "★ I ruajtur" : pritje ? "★ Po ruhet…" :
                     gjendja === "gabim" ? "☆ Provo përsëri" : "☆ Ruaj udhëtimin"}
                 </button>
               </p>
-              {pritje && <p role="status">Po presim konfirmimin e serverit.</p>}
-              {gjendja === "gabim" && <p role="alert">Ruajtja nuk u konfirmua. Provo përsëri.</p>}
+              <p className="preference-status" role={gjendja === "gabim" ? "alert" : "status"}>
+                {pritje ? "Po presim konfirmimin e serverit." :
+                  gjendja === "gabim" ? "Ruajtja nuk u konfirmua. Provo përsëri." : "\u00a0"}
+              </p>
             </KartaUdhetimi>
           );
         })}
