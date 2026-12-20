@@ -1,5 +1,49 @@
 # RideShare Mobile
 
+## Java 14: instalimi, testimi dhe publikimi
+
+Node.js 24 dhe npm. Nga rrënja e repository-t:
+
+```powershell
+cd aplikacioni
+npm ci
+npm test
+npm run test:mutation
+npm run lint
+npm run build
+npm run dev
+```
+
+Për nisje të build-it të prodhimit përdor `npm start`. Hap `http://localhost:3000`.
+`npm test` ekzekuton 9 teste, përfshirë tri rastet e Javës 14 në
+`aplikacioni/tests/pranim.test.cjs`. Ato përdorin PostgreSQL në memorie me PGlite,
+migrimet e projektit dhe Route Handler-in real. Identiteti i sesionit është i
+simuluar; testet nuk hapin OAuth ose Neon dhe nuk kërkojnë `.env.local`.
+`npm run test:mutation` provon që rasti 1 dështon kur kopja e funksionit SQL në
+memorie nuk zvogëlon vendet. Komanda del me sukses vetëm nëse zbulohet ky gabim.
+
+Për aplikacionin real krijo `aplikacioni/.env.local` me emrat:
+`DATABASE_URL`, `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, `GITHUB_ID`, `GITHUB_SECRET`.
+Vlerat caktohen privatisht në Neon/GitHub OAuth/Vercel dhe nuk futen në Git.
+Në një databazë të veçuar laboratorike zbato migrimet në këtë rend:
+`schema.sql`, `schema-java05.sql`, `schema-java09.sql`, `schema-java10.sql`,
+`schema-java11.sql`, `schema-java12.sql`. Roli dhe pronësia caktohen në databazë;
+formulari i hyrjes nuk lejon zgjedhjen e rolit.
+
+Workflow-i `.github/workflows/kontrolli.yml` përdor `npm ci`, provën e gabimit,
+`npm test`, lint-in dhe build-in. Një dështim ndalon hapat pasues. Nuk kërkon
+sekrete të databazës së publikuar. Vercel publikon veçmas nga `main` me rrënjë
+`aplikacioni/`; ky konfigurim nuk e bllokon automatikisht publikimin nëse CI dështon.
+Miratimi i versionit kërkon kontrollimin e të dy rezultateve për të njëjtin SHA.
+
+[Demoja publike](https://rideshare-mobile-ruby.vercel.app/) ·
+[SHA i versionit publik](https://rideshare-mobile-ruby.vercel.app/api/versioni) ·
+[Kontrolli CI](https://github.com/kushtrim2raci-eng/rideshare-mobile/actions/workflows/kontrolli.yml)
+
+Raporti dhe kufizimet: [java-14.md](java-14.md). Për provën manuale duhen dy
+sesione të veçanta: udhëtari kërkon vend, shoferi pronar e pranon dhe të dy
+rifreskojnë. Në fund krahaso statusin dhe numrin e vendeve. Të dhënat janë fiktive.
+
 Projekt mësimor për Programimin për Pajisje Mobile, AAB.
 
 - `java-02.md` dhe `skica.png`: analiza dhe skica e Javës 2.

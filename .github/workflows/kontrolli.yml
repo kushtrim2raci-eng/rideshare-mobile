@@ -1,0 +1,25 @@
+name: Kontrolli i projektit
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  provo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: aplikacioni
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: aplikacioni/package-lock.json
+      - name: Versioni i testuar
+        run: git rev-parse HEAD
+      - run: npm ci
+      - run: npm run test:mutation
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
