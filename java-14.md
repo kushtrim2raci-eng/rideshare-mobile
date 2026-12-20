@@ -36,6 +36,10 @@ mbeten të pandryshuar dhe databaza e provës mbyllet pas ekzekutimit.
 Workflow-i `.github/workflows/kontrolli.yml` instalohet me `npm ci`, provon gabimin,
 ekzekuton testet, lint-in dhe build-in. Dështimi i cilitdo hap ndalon hapat pasues.
 [Ekzekutimet CI](https://github.com/kushtrim2raci-eng/rideshare-mobile/actions/workflows/kontrolli.yml).
+Për commit-in `b179fcd314c01476e162fe1d2ccd8bf73585e0c8`,
+[ekzekutimi 50633060359](https://github.com/kushtrim2raci-eng/rideshare-mobile/actions/runs/50633060359)
+përfundoi me `success`, përfshirë instalimin nga lockfile-i, provën e gabimit,
+9 testet, lint-in dhe build-in pa sekrete të databazës publike.
 SHA dhe lidhja konkrete e ekzekutimit të versionit përfundimtar shënohen në komentin
 e dorëzimit pas push-it, sepse shtimi i këtij raporti krijon vetë një commit.
 
@@ -48,8 +52,17 @@ Miratimi bëhet duke krahasuar këtë SHA, GitHub Actions dhe statusin Vercel.
 Vercel nis automatikisht pas push-it, veçmas nga CI; ky projekt nuk e ka
 publikimin të bllokuar automatikisht deri në përfundim të testeve.
 
-Rezultati i hapjes së adresës publike dhe SHA përfundimtare dokumentohen në
-komentin e dorëzimit pas publikimit. Nuk pretendoj provë në telefon fizik ose
+Në kontrollin fillestar më 20.12.2026, versioni publik ktheu SHA `b179fcd314c01476e162fe1d2ccd8bf73585e0c8`.
+`/api/udhetimet` ktheu 200, por faqja kryesore dhe paneli kthyen 500.
+Regjistrimet Runtime Logs në Vercel treguan `NO_SECRET`: mungonin variablat e
+autentikimit në Production. Ky kontroll dalloi publikimin e build-it nga
+funksionimi real i faqes. Katër variablat `GITHUB_ID`, `GITHUB_SECRET`,
+`NEXTAUTH_SECRET`, `NEXTAUTH_URL` janë përgatitur për Production, me URL-në publike;
+importi në Vercel mbetet hap manual për shkak të kufizimit të ngarkimit të
+skedarëve nga zgjerimi i shfletuesit. Vlerat nuk janë në Git.
+SHA përfundimtare dokumentohet në komentin e dorëzimit. Publikimi nuk konsiderohet
+i verifikuar funksionalisht derisa faqja kryesore dhe shërbimi i sesionit të kthejnë 200.
+Nuk pretendoj provë në telefon fizik ose
 me dy llogari OAuth. Rileximi i shoferit dhe udhëtares në tabelën e mësipërme
 u provua përmes GET-it real në testet e integrimit me identitete të simuluara.
 
@@ -67,7 +80,8 @@ README shënon rendin e migrimeve, rrënjën `aplikacioni/` në Vercel dhe hapat
 
 ## Kufizimet dhe hapi i ardhshëm
 
-PGlite është PostgreSQL në WASM me një instancë të izoluar; këto prova nuk matin
+Mbetet importimi i variablave në Vercel Production, ripublikimi dhe kontrolli HTTP
+i faqes dhe sesionit. PGlite është PostgreSQL në WASM me një instancë të izoluar; këto prova nuk matin
 garën mes lidhjeve të pavarura në Neon ose funksionimin e OAuth në shfletues.
 Për provën e plotë në telefon duhen dy sesione të veçanta: Arta kërkon vend,
 Dritoni pranon, të dy rifreskojnë dhe krahasojnë statusin/vendet. Ky hap mbetet
