@@ -56,15 +56,29 @@ Në kontrollin fillestar më 20.12.2026, versioni publik ktheu SHA `b179fcd314c0
 `/api/udhetimet` ktheu 200, por faqja kryesore dhe paneli kthyen 500.
 Regjistrimet Runtime Logs në Vercel treguan `NO_SECRET`: mungonin variablat e
 autentikimit në Production. Ky kontroll dalloi publikimin e build-it nga
-funksionimi real i faqes. Katër variablat `GITHUB_ID`, `GITHUB_SECRET`,
-`NEXTAUTH_SECRET`, `NEXTAUTH_URL` janë përgatitur për Production, me URL-në publike;
-importi në Vercel mbetet hap manual për shkak të kufizimit të ngarkimit të
-skedarëve nga zgjerimi i shfletuesit. Vlerat nuk janë në Git.
-SHA përfundimtare dokumentohet në komentin e dorëzimit. Publikimi nuk konsiderohet
-i verifikuar funksionalisht derisa faqja kryesore dhe shërbimi i sesionit të kthejnë 200.
-Nuk pretendoj provë në telefon fizik ose
-me dy llogari OAuth. Rileximi i shoferit dhe udhëtares në tabelën e mësipërme
+funksionimi real i faqes. Përdoruesi importoi dhe ruajti katër variablat
+`GITHUB_ID`, `GITHUB_SECRET`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL` në Vercel.
+URL-ja e autentikimit është adresa publike; vlerat private nuk janë në Git.
+
+Pas ruajtjes u krye
+[ripublikimi me konfigurimin e korrigjuar](https://vercel.com/kushtrim-raci/rideshare-mobile/46w3oeATDffCNRx4Q7A89c7fMUiP)
+për SHA `a270a9353b7a652543fab991090c3ee481610ff9`. Kontrolli HTTP ktheu **200**
+për `/`, `/panel`, `/api/auth/session`, `/api/auth/providers`, `/api/versioni`,
+`/api/udhetimet` dhe `/udhetimi/2`. Sesioni pa hyrje ktheu `{}` dhe ofruesi GitHub
+tregoi adresat signin/callback në domenin publik. `/api/versioni` konfirmoi të
+njëjtën SHA që kishte kaluar CI. Gabimi fillestar 500 u zgjidh.
+
+Në Chrome/Windows, me pamje të emuluar 375 × 812, u hap lista publike, u filtrua
+`Fushë Kosovë`, u shfaq vetëm udhëtimi përkatës dhe u hapën detajet e ID-së `2`:
+ora 08:15, vendtakimi dhe 1 vend i lirë. U hap edhe paneli me butonin
+`Hyr me GitHub`. Pamja e emuluar u kthye në përmasat normale pas provës.
+Kjo nuk është provë në telefon fizik ose përfundim i OAuth me dy llogari.
+Rileximi i shoferit dhe udhëtares në tabelën e mësipërme
 u provua përmes GET-it real në testet e integrimit me identitete të simuluara.
+
+Ky përditësim i raportit krijon commit të ri, pa ndryshim të kodit të aplikacionit.
+SHA përfundimtare, CI dhe publikimi për atë SHA shënohen në të njëjtin
+[Issue të Javës 14](https://github.com/arbenl/arbenl-mobile-assignments-2026-2027/issues/1345).
 
 ## Prova 3 — Udhëzimet në README
 
@@ -80,8 +94,8 @@ README shënon rendin e migrimeve, rrënjën `aplikacioni/` në Vercel dhe hapat
 
 ## Kufizimet dhe hapi i ardhshëm
 
-Mbetet importimi i variablave në Vercel Production, ripublikimi dhe kontrolli HTTP
-i faqes dhe sesionit. PGlite është PostgreSQL në WASM me një instancë të izoluar; këto prova nuk matin
+Importimi, ripublikimi dhe kontrolli HTTP i faqes/sesionit përfunduan me sukses.
+PGlite është PostgreSQL në WASM me një instancë të izoluar; këto prova nuk matin
 garën mes lidhjeve të pavarura në Neon ose funksionimin e OAuth në shfletues.
 Për provën e plotë në telefon duhen dy sesione të veçanta: Arta kërkon vend,
 Dritoni pranon, të dy rifreskojnë dhe krahasojnë statusin/vendet. Ky hap mbetet
